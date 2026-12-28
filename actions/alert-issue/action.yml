@@ -249,6 +249,7 @@ runs:
         echo "::endgroup::"
 
         # ── Set iteration field ────────────────────────────────────────────
+        # -F turns an all-digit ID into a number, which the String! variable rejects, so these IDs use -f.
         echo "::group::Setting iteration to current sprint"
         gh api graphql -f query='
           mutation($projectId:ID!, $itemId:ID!, $fieldId:ID!, $iterationId:String!) {
@@ -264,7 +265,7 @@ runs:
         ' -F projectId="${project_id}" \
           -F itemId="${item_id}" \
           -F fieldId="${iteration_field_id}" \
-          -F iterationId="${current_iter}"
+          -f iterationId="${current_iter}"
 
         echo "::notice::Issue #${ISSUE_NUMBER} added to current sprint"
         echo "::endgroup::"
@@ -292,7 +293,7 @@ runs:
             ' -F projectId="${project_id}" \
               -F itemId="${item_id}" \
               -F fieldId="${status_field_id}" \
-              -F optionId="${dev_ready_opt}"
+              -f optionId="${dev_ready_opt}"
             echo "::notice::Status set to 'Development ready'"
             echo "::endgroup::"
           else
