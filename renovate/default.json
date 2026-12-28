@@ -64,6 +64,14 @@
       "groupName": "github actions",
       "schedule": ["* * * * 0,6"],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "The ubuntu-22-04 packages must be built on 22.04: a newer release links a newer glibc, and they then do not start there",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ubuntu"],
+      "matchFileNames": [".github/workflows/release.yml", ".github/workflows/release.yaml"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
